@@ -1,17 +1,19 @@
-from sentence_transformers import SentenceTransformer
-import faiss
-import numpy as np
+import pymongo
+from dotenv import load_dotenv
+import os
 
-model = SentenceTransformer("all-MiniLM-L6-v2")
+load_dotenv()
 
-def clean_text(text):
-    return text.strip().lower().replace('\n',' ')
+mongo_url = os.getenv("MongoURL")
 
-def format_skill(skills):
-    return ", ".join([f"{skill['name'] ({skill['level']})}" for skill in skills])
+client = pymongo.MongoClient(mongo_url)
+db = client.sample_mflix
+collection = db.movies
 
-def format_domain(domains):
-    return ", ".join(domains)
 
-def format_roles(roles):
-    return ", ".join(roles)
+items = collection.find().limit(5)
+
+for item in items:
+    print(item)
+
+
